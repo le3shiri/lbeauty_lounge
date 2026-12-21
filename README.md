@@ -27,3 +27,9 @@ npm run dev
 ```
 
 Open http://localhost:3000.
+
+## Private pages
+
+`/price-book` (internal price book) and `/admin` are protected on the server with HTTP Basic Auth (`src/proxy.ts`).
+Set `PRIVATE_PAGES_PASSWORD` in the environment (Vercel project settings, or `.env.local` for local work). Any user name works.
+If the variable is not set, these pages stay locked.

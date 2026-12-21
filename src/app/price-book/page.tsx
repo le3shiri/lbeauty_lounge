@@ -1,24 +1,10 @@
 "use client";
 
-import { useState } from 'react';
 import Image from 'next/image';
 import './price-book.css';
 import { motion } from 'framer-motion';
 
 export default function PriceBookPage() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [password, setPassword] = useState('');
-
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (password === 'luxe2026') {
-      setIsAuthenticated(true);
-    } else {
-      alert('Incorrect password');
-      setPassword('');
-    }
-  };
-
   const handlePrint = () => {
     window.print();
   };
@@ -134,34 +120,6 @@ export default function PriceBookPage() {
       ]
     }
   ];
-
-  if (!isAuthenticated) {
-    return (
-      <div className="auth-container">
-        <motion.form 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          onSubmit={handleLogin} 
-          className="auth-form"
-        >
-          <div style={{ marginBottom: '2rem' }}>
-            <Image src="/images/logoo.png" alt="Logo" width={120} height={120} />
-          </div>
-          <h2 className="font-serif" style={{ color: '#d4af37' }}><i>Secure</i> Menu</h2>
-          <p style={{ color: '#aaa', fontSize: '0.9rem' }}>Enter the password to view the internal price book.</p>
-          <input 
-            type="password" 
-            value={password} 
-            onChange={e => setPassword(e.target.value)} 
-            placeholder="Password"
-            className="auth-input"
-            autoFocus
-          />
-          <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>Unlock Book</button>
-        </motion.form>
-      </div>
-    );
-  }
 
   return (
     <div className="book-backdrop">
